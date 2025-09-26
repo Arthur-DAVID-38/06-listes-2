@@ -22,18 +22,18 @@ def syr_plot(lsyr):
     return None
 #######################
 
+
 def syracuse_l(n):
-    """retourne la suite de Syracuse de source n
-
-    Args:
-        n (int): la source de la suite
-
-    Returns:
-        list: la suite de Syracuse de source n
     """
-
-    # votre code ici 
-    l = [ ]
+    Renvoie la liste de Syracuse en partant de n.
+    """
+    l = [n]
+    while n != 1:
+        if n % 2 == 0:
+            n = n // 2
+        else:
+            n = 3 * n + 1
+        l.append(n)
     return l
 
 def temps_de_vol(l):
@@ -48,8 +48,9 @@ def temps_de_vol(l):
     
     # votre code ici
 
-    n = 0
-    return n
+    for i in range(len(l)):
+        if l[i] == 1:
+            return i
 
 def temps_de_vol_en_altitude(l):
     """Retourne le temps de vol en altitude d'une suite de Syracuse
@@ -62,9 +63,7 @@ def temps_de_vol_en_altitude(l):
     """
 
     # votre code ici
-
-    n = 0
-    return n
+    return max(sorted(l))
 
 
 def altitude_maximale(l):
@@ -79,8 +78,9 @@ def altitude_maximale(l):
     
     # votre code ici
     
-    n = 0
-    return n
+    for i in range(len(l)):
+        if l[i+1] < l[0]:
+            return i
 
 
 #### Fonction principale
